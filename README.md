@@ -1,54 +1,32 @@
-Sidhanth Pro OS 🚀
+# Four Things
 
-A private, cross-platform Life Operating System for high-performance tracking (Habits, Study, Gym).
-Syncs real-time between Laptop (Web), Mobile, and Apple Watch.
+A daily tracker for learning AI engineering: one coding problem, one paper, one code exercise and a book. It has a focus timer, streaks, points, rewards, charts, an Excel export, and LeetCode and NeetCode sync.
 
-🏗 System Architecture
+Plain HTML, CSS and JavaScript with no build step. Hosted on Vercel. Login and storage run on [Supabase](https://supabase.com), which is open source.
 
-Frontend: HTML5, TailwindCSS, Alpine.js (Single File, No Build Step).
+## Set up
 
-Backend: Firebase Firestore (Cloud Sync).
+1. Create a free project at supabase.com.
+2. In **SQL Editor**, paste all of `supabase.sql` and run it.
+3. In **Authentication > Users**, choose **Add user > Create new user**. Enter your email and a strong password, and turn on **Auto Confirm User**.
+4. In the **Authentication** sign-in settings, turn off **Allow new users to sign up**. You are now the only account.
+5. Copy the project URL and the **publishable** key into `config.js`. Never use the secret key there.
+6. Deploy. On Vercel, use the framework preset **Other** with no build command.
 
-Edge: Scriptable (iOS/WatchOS Widget).
+## Files
 
-Hosting: Netlify / Vercel.
+| File | What it does |
+|---|---|
+| `index.html`, `styles.css`, `app.js` | The app |
+| `config.js` | Which Supabase project to use |
+| `supabase.sql` | The table, and the rule that locks each row to its owner |
+| `api/leetcode.js` | Reads your public LeetCode profile, for signed-in users only |
+| `api/ping.js` | Runs daily so the free Supabase project doesn't pause |
+| `vercel.json` | Security headers and the daily schedule |
+| `vendor/supabase.js` | Supabase client 2.120.0 (MIT) |
 
-🛠 Setup Instructions
+## Good to know
 
-1. Web Dashboard (Laptop/Mobile)
-
-Create a Firebase Project at console.firebase.google.com.
-
-Create a Firestore Database (Start in Test Mode).
-
-Copy your firebaseConfig keys.
-
-Paste keys into index.html (lines 16-25).
-
-Deploy index.html to Netlify/Vercel (Drag & Drop).
-
-Login: admin (Change in code line ~320).
-
-2. Apple Watch / iOS Widget
-
-Install Scriptable app on iPhone.
-
-Create a new script and paste the code from widget.js.
-
-Add Scriptable Widget to iOS Home Screen.
-
-For Watch: Create an iOS Shortcut: Run Script (Sidhanth Pro) -> Show Notification.
-
-🖥 Usage
-
-Midnight Reset: Tasks auto-uncheck at 12:00 AM local time.
-
-Streak Logic: Auto-increments if opened on a new day.
-
-Confetti: Triggers on task completion; Massive burst at 100%.
-
-🔒 Security
-
-Client-side password protection (Default: admin).
-
-Firestore Rules: Currently open (Test Mode). Lock down for production.
+- LeetCode has no official API. If sync stops working, LeetCode probably changed something.
+- NeetCode sync needs a public GitHub repo.
+- Book details come from Open Library.

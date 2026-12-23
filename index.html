@@ -1,356 +1,47 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SIDHANTH PRO | CLOUD SYNC</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-    
-    <!-- UI CONFIG -->
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: { bg: '#050505', surface: '#121212', border: '#27272a', primary: '#3b82f6', accent: '#10b981', danger: '#ef4444' },
-                    fontFamily: { sans: ['Inter', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
-                    animation: { 'blink': 'blink 1s step-end infinite' },
-                    keyframes: { blink: { '0%, 100%': { opacity: '1' }, '50%': { opacity: '0' } } }
-                }
-            }
-        }
-    </script>
-    <style>
-        body { background-color: #050505; color: #e4e4e7; }
-        .card { background: rgba(18, 18, 18, 0.6); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
-        .table-row-hover:hover { background-color: rgba(255, 255, 255, 0.03); }
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: #09090b; }
-        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
-        .glitch { position: relative; }
-        .glitch::before, .glitch::after { content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.8; }
-        .glitch::before { color: #f0f; z-index: -1; transform: translate(2px, 0); }
-        .glitch::after { color: #0ff; z-index: -2; transform: translate(-2px, 0); }
-    </style>
+<html lang="en"><head><meta charset="utf-8">
+<title>Four Things</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script src="vendor/supabase.js" defer></script><script src="app.js" type="module"></script>
+</head><body>
+<div id="app" hidden>
+<aside><a class="mark" href="#problem" style="text-decoration:none"><b>Four</b> <span class="mid">Things</span></a><p class="lbl" id="date"></p><div id="its"></div><p class="lbl">Progress</p><nav id="nav" aria-label="Progress"></nav><a id="lv" href="#rewards"></a></aside>
+<main>
+<div id="top"><p id="crumb"></p><span id="mini" hidden></span><button id="flk" aria-label="Snow" title="Snow on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.300 7l17.400 10M20.700 7L3.300 17M9.500 3.500L12 6l2.500-2.500M9.500 20.500L12 18l2.500 2.500M3 10.500l3.500-1L5.600 6M21 13.500l-3.500 1 .9 3.500M18.400 6l-.9 3.500 3.500 1M5.600 18l.9-3.500-3.500-1"/></svg></button><select id="mins" aria-label="Session length"><option value="10">10 min</option><option value="25">25 min</option><option value="50">50 min</option></select><button class="main" id="go">Lock in</button></div>
+<div id="scroll">
+<div class="v" id="v-task">
+<article class="col" id="a-leet"><div class="kind" data-i="leet">Coding problem</div><h1 id="leetT"></h1><p class="mid" id="leetD"></p><div class="row"><button class="main" id="leetB"></button><a class="btn" id="leetL">Open problem</a><button id="leetS">Swap</button><button id="leetM">One more</button><a class="btn nxt"></a></div><p class="mid sm" id="leetX"></p><label>Your approach, in plain words<textarea id="idea" placeholder="The first thing I'd try is..."></textarea></label></article>
+<article class="col" id="a-paper"><div class="kind" data-i="paper">Paper</div><h1 id="paperT"></h1><p class="mid" id="paperD"></p><div class="row"><button class="main" id="paperB"></button><a class="btn" id="paperL">Open paper</a><button id="paperS">Swap</button><button id="paperM">One more</button><a class="btn nxt"></a></div><label>What it claims, in one sentence<textarea id="note" placeholder="It shows that..."></textarea></label></article>
+<article class="col" id="a-code"><div class="kind" data-i="code">Code exercise</div><h1 id="codeT"></h1><p class="mid" id="codeD"></p><div class="row"><button class="main" id="codeB"></button><button id="copy">Copy code</button><button id="codeS">Swap</button><button id="codeM">One more</button><a class="btn nxt"></a></div><pre id="codeP" tabindex="0"></pre><p class="mid sm">It passes when the file runs with no error. If NumPy is missing: <code>python3 -m pip install numpy</code></p></article>
+<article class="col" id="a-book"><div class="kind" data-i="book">Book</div>
+<form id="find" class="col"><h1 id="findT">What are you reading?</h1><p class="mid" style="font-size:17px">Type a name. The author and page count get looked up for you.</p><div class="pair"><label>Book name<input id="bq" maxlength="160" autocomplete="off" placeholder="Hands-On Machine Learning"></label><label>Page you're already on<input id="bp" type="number" min="0" inputmode="numeric" placeholder="0 if just starting"></label></div><div class="row"><button class="main" id="findB">Set up my book</button><button type="button" id="findX">Cancel</button></div><p class="mid sm" id="findM" role="status"></p><div id="hits"></div></form>
+<div id="bk" class="col"><h1 id="bookT"></h1><p class="mid" id="bookA" style="font-size:17px"></p><div class="bar"><i id="bookI"></i></div><p class="mid" id="bookD"></p><div class="pair"><label>Page you're on<input id="page" type="number" min="0" inputmode="numeric"></label><label>Total pages<input id="total" type="number" min="1" inputmode="numeric"></label><label>Pages a day<input id="pace" type="number" min="1" inputmode="numeric"></label><label>Or finish by<input id="by" type="date"></label></div><div class="row"><button class="main" id="bookB"></button><button id="bookN">New book</button><a class="btn nxt"></a></div></div><p class="mid sm" id="shelf"></p></article>
+<div id="feed"><h2>Today so far</h2><ul id="logs"></ul><label>First thing tomorrow<input id="tom" maxlength="200" autocomplete="off" placeholder="Open Coin Change before I touch my phone"></label></div>
+</div>
 
-    <!-- FIREBASE INTEGRATION (STABLE VERSION 10.13.0) -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-analytics.js";
-        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+<div class="v wide" id="v-streak"><h1 id="stk"></h1><p id="stk2"></p><div class="row" id="svr" style="margin-top:16px"><button class="main" id="svb"></button><span class="mid sm">You missed yesterday. This keeps the streak alive.</span></div>
+<div class="card" style="margin-top:24px"><div class="tp"><div><p class="mid"><b id="sN"></b> <span id="sL"></span></p><div class="stats"><span>Active days: <b id="sA"></b></span><span>Current streak: <b id="sC"></b></span><span>Best streak: <b id="sM"></b></span></div></div><div class="row"><select id="view" aria-label="What to count"><option value="">Everything</option><option value="leet">Problems</option><option value="paper">Papers</option><option value="code">Code</option><option value="book">Book</option><option value="lc">LeetCode submissions</option></select><select id="per" aria-label="Time period"></select></div></div>
+<div class="scroll" id="calS"><div id="cal" tabindex="0" role="group" aria-label="Activity by day. Use the arrow keys to move between days."></div></div><div class="key">Less<i></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i>More</div><div id="info" aria-live="polite"></div></div><div id="miles"></div></div>
 
-        // YOUR EXACT CONFIG
-        const firebaseConfig = {
-            apiKey: "AIzaSyBX6V9PGXSLQRU0CVV6-QJS4thyzNKxe6E",
-            authDomain: "sidhanth-os.firebaseapp.com",
-            projectId: "sidhanth-os",
-            storageBucket: "sidhanth-os.firebasestorage.app",
-            messagingSenderId: "45407383238",
-            appId: "1:45407383238:web:c7eb051b157c0beb0ff1c7",
-            measurementId: "G-GC76TZDEPW"
-        };
+<div class="v wide" id="v-charts"><h1>Where your time goes</h1><div class="row" style="margin:20px 0 14px"><div class="row" id="rng"><button data-n="7">7 days</button><button data-n="30">30 days</button><button data-n="90">90 days</button></div><button class="main" id="xl">Download Excel file</button></div>
+<div class="grid"><div class="card"><h3>Focus minutes</h3><p class="mid sm" id="c1s"></p><div id="c1"></div></div><div class="card"><h3>Pages read</h3><p class="mid sm" id="c2s"></p><div id="c2"></div></div><div class="card"><h3>When you drift</h3><p class="mid sm" id="c3s"></p><div id="c3"></div></div><div class="card"><h3>What you finish</h3><p class="mid sm" id="c4s"></p><div id="c4"></div></div></div>
+<div class="card" style="margin-top:14px"><table><thead><tr><th>Day<th>Finished<th>Minutes<th>Pages<th>Drifts</tr></thead><tbody id="tb"></tbody></table><p class="mid sm" style="margin-top:14px">The last 14 days. The Excel file has every day, your log, your books and three charts.</p></div></div>
 
-        const app = initializeApp(firebaseConfig);
-        const analytics = getAnalytics(app);
-        const db = getFirestore(app);
+<div class="v" id="v-rewards"><div class="kind"><span id="rkI" style="display:contents"></span><span id="rk"></span></div><h1 id="rkT" style="margin-top:14px"></h1><div class="bar" style="margin-top:20px"><i id="rkB"></i></div><p class="mid sm" id="rkN" style="margin-top:8px"></p>
+<div class="card col" style="margin-top:26px"><div><span class="pts" id="bal"></span> <span class="mid">points to spend</span></div><div id="rl"></div><p class="mid" id="rh"></p><div class="row" id="ideas"></div>
+<form id="addr" class="pair" style="align-items:end"><label>A reward you actually want<input id="rn" maxlength="80" autocomplete="off" placeholder="Movie night, no guilt"></label><div class="row" style="flex-wrap:nowrap;align-items:end"><label>Points<input id="rc" type="number" min="10" inputmode="numeric" placeholder="400"></label><button class="main">Add</button></div></form></div>
+<h2 style="margin:30px 0 14px">How you earn</h2><div class="earn" id="earn"></div><div id="hist" style="margin-top:26px"></div></div>
 
-        // Expose to Global Scope for Alpine
-        window.db = db;
-        window.doc = doc;
-        window.setDoc = setDoc;
-        window.onSnapshot = onSnapshot;
-        window.firebaseLoaded = true;
-        
-        console.log("🔥 Firebase v10.13.0 Initialized Successfully");
-    </script>
-
-    <!-- APP LOGIC -->
-    <script>
-        function systemOS() {
-            return {
-                authenticated: sessionStorage.getItem('sidhanth_auth') === 'true',
-                passwordInput: '',
-                systemPass: 'admin', 
-                mode: 'wfh',
-                manualOverride: false,
-                currentTime: '',
-                currentDate: '',
-                currentDirective: 'INITIALIZING...',
-                streak: 1,
-                
-                tasks: [
-                    { id: 1, name: 'Wake Up 05:00 AM', completed: false },
-                    { id: 2, name: 'CELPIP Study (2+ Hours)', completed: false },
-                    { id: 3, name: 'Gym Session', completed: false },
-                    { id: 4, name: 'LeetCode (1 Problem)', completed: false },
-                    { id: 5, name: 'Clean Diet (100% Adherence)', completed: false },
-                    { id: 6, name: 'Clean Living (No Slacking)', completed: false }
-                ],
-                
-                wfhSchedule: [ { time: '05:00 - 05:15', activity: 'Wake Up Protocol', notes: 'Cold Water.' }, { time: '05:15 - 06:00', activity: 'System Prep', notes: 'Coffee.' }, { time: '06:00 - 07:45', activity: 'Deep Work: CELPIP', notes: 'Fresh Brain.' }, { time: '07:45 - 09:15', activity: 'Physical Training', notes: 'Heavy Weights.' }, { time: '09:30 - 13:00', activity: 'AI Engineering', notes: 'Deep Focus.' }, { time: '13:00 - 13:30', activity: 'Fuel + LeetCode', notes: '1 Problem.' }, { time: '13:30 - 17:00', activity: 'Engineering Cont.', notes: 'Execution.' }, { time: '18:00 - 19:30', activity: 'CELPIP Block 2', notes: 'Drills.' }, { time: '21:30', activity: 'Sleep Protocol', notes: 'Recovery.' } ],
-                officeSchedule: [ { time: '05:00 - 07:00', activity: 'Deep Work: CELPIP', notes: 'Study.' }, { time: '07:15 - 08:00', activity: 'Gym (Speed Run)', notes: 'Intensity.' }, { time: '08:15 - 09:00', activity: 'Commute', notes: 'Audio.' }, { time: '09:00 - 17:00', activity: 'Office Work', notes: 'Lunch: LC.' }, { time: '18:00 - 19:30', activity: 'Evening Review', notes: 'Light Study.' }, { time: '21:30', activity: 'Sleep Protocol', notes: 'Recovery.' } ],
-
-                init() {
-                    this.updateTime();
-                    setInterval(() => this.updateTime(), 1000);
-                    this.waitForFirebase();
-                },
-
-                waitForFirebase() {
-                    let attempts = 0;
-                    const check = setInterval(() => {
-                        if (window.firebaseLoaded) {
-                            clearInterval(check);
-                            console.log("System synced with Cloud.");
-                            this.syncCloud();
-                        } else {
-                            attempts++;
-                            if(attempts > 50) { // 10 seconds timeout
-                                console.error("Firebase timeout. Check internet."); 
-                                clearInterval(check);
-                            }
-                        }
-                    }, 200);
-                },
-
-                login() {
-                    if(this.passwordInput === this.systemPass) {
-                        this.authenticated = true;
-                        sessionStorage.setItem('sidhanth_auth', 'true');
-                        this.syncCloud();
-                    }
-                },
-                logout() { this.authenticated = false; sessionStorage.removeItem('sidhanth_auth'); },
-                setMode(m) { this.mode = m; this.manualOverride = true; },
-                
-                updateTime() {
-                    const now = new Date();
-                    this.currentTime = now.toLocaleTimeString('en-US', { hour12: false });
-                    this.currentDate = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-                    if (!this.manualOverride) {
-                        const day = now.getDay(); 
-                        const isOffice = (day === 2 || day === 4); 
-                        if (isOffice && this.mode !== 'office') this.mode = 'office';
-                        if (!isOffice && day !== 0 && day !== 6 && this.mode !== 'wfh') this.mode = 'wfh';
-                    }
-                    const hour = now.getHours();
-                    if (hour < 5) this.currentDirective = "SLEEP RECOVERY";
-                    else if (hour < 7) this.currentDirective = "DEEP STUDY (CELPIP)";
-                    else if (hour < 9) this.currentDirective = (this.mode === 'office') ? "COMMUTE / GYM" : "GYM / SAUNA";
-                    else if (hour < 13) this.currentDirective = "WORK (ENGINEERING)";
-                    else if (hour < 14) this.currentDirective = "LEETCODE + FUEL";
-                    else if (hour < 17) this.currentDirective = "WORK (ENGINEERING)";
-                    else if (hour < 20) this.currentDirective = "STUDY / DECOMPRESS";
-                    else if (hour < 22) this.currentDirective = "WIND DOWN";
-                    else this.currentDirective = "SLEEP RECOVERY";
-                },
-
-                get progress() {
-                    const done = this.tasks.filter(t => t.completed).length;
-                    return Math.round((done / this.tasks.length) * 100);
-                },
-
-                async toggleTask(id) {
-                    this.tasks = this.tasks.map(t => {
-                        if (t.id === id) {
-                            const newState = !t.completed;
-                            if(newState) confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
-                            return { ...t, completed: newState };
-                        }
-                        return t;
-                    });
-                    if (this.progress === 100) this.triggerBigConfetti();
-                    await this.saveToCloud();
-                },
-
-                triggerBigConfetti() {
-                    var duration = 3 * 1000;
-                    var animationEnd = Date.now() + duration;
-                    var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
-                    var interval = setInterval(function() {
-                      var timeLeft = animationEnd - Date.now();
-                      if (timeLeft <= 0) return clearInterval(interval);
-                      var particleCount = 50 * (timeLeft / duration);
-                      confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
-                    }, 250);
-                },
-
-                async syncCloud() {
-                    if (!window.db) return;
-                    const docRef = window.doc(window.db, "users", "sidhanth");
-                    window.onSnapshot(docRef, (docSnap) => {
-                        if (docSnap.exists()) {
-                            const data = docSnap.data();
-                            const serverDate = data.lastOpenDate;
-                            const today = new Date().toDateString();
-                            if (serverDate !== today) {
-                                this.tasks = this.tasks.map(t => ({ ...t, completed: false }));
-                                if (serverDate) this.streak = (data.streak || 0) + 1;
-                                this.saveToCloud(today);
-                            } else {
-                                this.tasks = data.tasks;
-                                this.streak = data.streak;
-                            }
-                        } else {
-                            this.saveToCloud();
-                        }
-                    });
-                },
-
-                async saveToCloud(forceDate) {
-                    if (!window.db) return;
-                    const today = forceDate || new Date().toDateString();
-                    await window.setDoc(window.doc(window.db, "users", "sidhanth"), {
-                        tasks: this.tasks,
-                        streak: this.streak,
-                        lastOpenDate: today
-                    });
-                }
-            }
-        }
-    </script>
-</head>
-
-<body class="min-h-screen font-sans selection:bg-primary selection:text-white" x-data="systemOS()">
-
-    <!-- AUTH SCREEN -->
-    <div x-show="!authenticated" class="fixed inset-0 z-50 bg-black flex flex-col items-center justify-center font-mono p-4">
-        <div class="max-w-md w-full space-y-6">
-            <div class="text-accent text-xs mb-4">
-                > CONNECTING TO SATELLITE...<br>
-                > SYNCING FIRESTORE...<br>
-                > ACCESS CONTROL: ACTIVE
-            </div>
-            <h1 class="text-4xl font-bold text-white glitch" data-text="SIDHANTH.PRO">SIDHANTH.PRO</h1>
-            <div class="relative">
-                <span class="absolute left-3 top-3 text-gray-500">></span>
-                <input type="password" x-model="passwordInput" @keyup.enter="login()" placeholder="ENTER PASSCODE" class="w-full bg-surface border border-border rounded p-3 pl-8 text-white focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent transition-all" autofocus>
-            </div>
-            <button @click="login()" class="w-full bg-white text-black font-bold py-3 hover:bg-gray-200 transition-colors uppercase text-sm tracking-widest">Initialize System</button>
-        </div>
-    </div>
-
-    <!-- MAIN DASHBOARD -->
-    <div x-show="authenticated" x-transition.opacity.duration.1000ms class="p-4 md:p-8 max-w-7xl mx-auto space-y-6">
-        
-        <!-- Header -->
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-end border-b border-border pb-6">
-            <div>
-                <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-2">SIDHANTH<span class="text-primary">.PRO</span></h1>
-                <p class="text-gray-400 font-mono text-sm">STATUS: <span class="text-accent font-bold">ONLINE (CLOUD SYNC)</span> | <span class="text-xs text-gray-600 cursor-pointer hover:text-white" @click="logout()">[LOGOUT]</span></p>
-            </div>
-            <div class="mt-4 md:mt-0 text-right">
-                <div class="text-3xl font-mono font-bold text-white" x-text="currentTime"></div>
-                <div class="text-sm text-gray-500 uppercase tracking-widest" x-text="currentDate"></div>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- LEFT COL -->
-            <div class="lg:col-span-8 space-y-6">
-                <div class="flex space-x-4 mb-4">
-                    <button @click="setMode('wfh')" :class="mode === 'wfh' ? 'bg-primary text-white' : 'bg-surface text-gray-400 border border-border'" class="px-6 py-2 rounded-lg font-bold text-sm transition-all hover:bg-opacity-90">WFH PROTOCOL (M/W/F)</button>
-                    <button @click="setMode('office')" :class="mode === 'office' ? 'bg-primary text-white' : 'bg-surface text-gray-400 border border-border'" class="px-6 py-2 rounded-lg font-bold text-sm transition-all hover:bg-opacity-90">OFFICE PROTOCOL (T/TH)</button>
-                </div>
-
-                <!-- Schedule Table -->
-                <div class="card rounded-2xl overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-sm">
-                            <thead class="bg-surface text-gray-400 font-mono text-xs uppercase">
-                                <tr><th class="px-6 py-3">Time</th><th class="px-6 py-3">Activity</th><th class="px-6 py-3">Directives / Notes</th></tr>
-                            </thead>
-                            <tbody class="divide-y divide-border">
-                                <template x-for="slot in (mode === 'wfh' ? wfhSchedule : officeSchedule)">
-                                    <tr class="table-row-hover transition-colors font-mono">
-                                        <td class="px-6 py-4 text-primary font-bold whitespace-nowrap" x-text="slot.time"></td>
-                                        <td class="px-6 py-4 font-semibold text-white" x-text="slot.activity"></td>
-                                        <td class="px-6 py-4 text-gray-400" x-text="slot.notes"></td>
-                                    </tr>
-                                </template>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Fuel Module -->
-                <div class="card rounded-2xl p-6">
-                    <h2 class="text-lg font-bold text-white mb-4 border-b border-border pb-2">Fuel Logistics</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-                        <div class="space-y-4">
-                            <div><span class="text-xs font-mono text-primary uppercase block mb-1">06:00 AM - Activation</span><p class="text-gray-300">Shilajit/Lemon Water + Black Coffee</p></div>
-                            <div><span class="text-xs font-mono text-primary uppercase block mb-1">Breakfast</span><p class="text-white font-medium">Overnight Oats + 4 Boiled Egg Whites</p></div>
-                            <div><span class="text-xs font-mono text-primary uppercase block mb-1">Lunch</span><p class="text-white font-medium">150g Chicken + Brown Rice + Broccoli</p></div>
-                        </div>
-                        <div class="space-y-4">
-                            <div><span class="text-xs font-mono text-primary uppercase block mb-1">Post-Workout</span><p class="text-white font-medium">50g Whey Isolate Shake</p></div>
-                            <div><span class="text-xs font-mono text-primary uppercase block mb-1">Dinner (Light)</span><p class="text-white font-medium">2 Eggs + Salad OR Dal/Roti</p></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- RIGHT COL: Checklists & Stats -->
-            <div class="lg:col-span-4 space-y-6">
-                
-                <!-- Current Directive -->
-                <div class="bg-gradient-to-br from-primary to-blue-700 rounded-2xl p-6 shadow-lg shadow-blue-900/20 text-white relative overflow-hidden">
-                    <div class="relative z-10">
-                        <p class="text-blue-200 text-xs font-bold uppercase tracking-widest mb-1">CURRENT DIRECTIVE</p>
-                        <h3 class="text-2xl font-bold mb-2" x-text="currentDirective"></h3>
-                        <p class="text-sm text-blue-100 opacity-90">Focus. The clock is ticking.</p>
-                    </div>
-                    <div class="absolute -right-4 -bottom-4 text-9xl opacity-10 font-black">!</div>
-                </div>
-
-                <!-- Daily Checklist -->
-                <div class="card rounded-2xl p-6">
-                    <div class="flex justify-between items-center mb-6">
-                        <h2 class="text-lg font-bold text-white">Execution List</h2>
-                        <div class="text-xs font-mono text-gray-500" x-text="progress + '% DONE'"></div>
-                    </div>
-
-                    <div class="space-y-3">
-                        <template x-for="task in tasks" :key="task.id">
-                            <div 
-                                @click="toggleTask(task.id)"
-                                class="cursor-pointer group flex items-center p-3 rounded-lg border transition-all duration-200"
-                                :class="task.completed ? 'bg-accent/10 border-accent/20' : 'bg-surface border-border hover:border-gray-600'"
-                            >
-                                <div class="w-5 h-5 rounded border mr-3 flex items-center justify-center transition-colors"
-                                     :class="task.completed ? 'bg-accent border-accent' : 'border-gray-600 group-hover:border-gray-400'">
-                                    <svg x-show="task.completed" class="w-3 h-3 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
-                                </div>
-                                <span :class="task.completed ? 'text-gray-500 line-through' : 'text-gray-200'" class="text-sm font-medium" x-text="task.name"></span>
-                            </div>
-                        </template>
-                    </div>
-                    
-                    <div class="mt-6 w-full bg-surface rounded-full h-1.5 overflow-hidden">
-                        <div class="bg-accent h-1.5 rounded-full transition-all duration-700" :style="'width: ' + progress + '%'"></div>
-                    </div>
-                </div>
-
-                <!-- Stats / Streaks -->
-                <div class="card rounded-2xl p-6">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-lg font-bold text-white">Performance</h2>
-                        <span class="text-xs text-gray-500">LIFETIME</span>
-                    </div>
-                    <div class="bg-surface rounded-xl p-4 border border-border text-center">
-                        <p class="text-gray-500 text-xs uppercase tracking-widest mb-1">Discipline Streak</p>
-                        <h2 class="text-4xl font-mono font-bold text-white">
-                            DAY <span x-text="streak"></span> <span class="text-orange-500">🔥</span>
-                        </h2>
-                        <p class="text-xs text-gray-600 mt-2">Consecutive days of clean living</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </div>
-</body>
-</html>
+<div class="v" id="v-sync"><h1>Connect your practice</h1><p>Solve on LeetCode or NeetCode and your streak, points and today's problem update on their own.</p>
+<form class="card col" id="cn" style="margin-top:22px"><label>LeetCode username<input id="lcu" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="From your leetcode.com/u/ link"></label><label>NeetCode's GitHub repo<input id="ncr" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourname/neetcode-submissions"></label><p class="mid sm">On NeetCode, open Profile, then GitHub, and turn on auto-commit. The repo needs to be public. It syncs each time you open the site.</p><div class="row"><button class="main" id="syB">Save and sync</button><span class="mid sm" id="syM" role="status"></span></div></form><div id="syS" class="grid" style="margin-top:14px"></div><div class="row" style="margin-top:26px;justify-content:space-between"><p class="mid sm" id="where"></p><button id="out">Sign out</button></div></div>
+</div>
+<form id="say"><div><input id="logt" maxlength="300" autocomplete="off" aria-label="Log what you just did" placeholder="Log what you just did"><button class="main send" aria-label="Add to log"><svg viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 15V3M4 8l5-5 5 5"/></svg></button></div></form>
+</main></div>
+<div id="lock" role="dialog" aria-label="Focus timer" hidden><div id="fls" aria-hidden="true"></div><div class="c"><p class="mid" id="lkT" style="font-size:18px"></p><div id="clock"></div><div class="row"><button class="main" id="drift">I drifted</button><button id="peek">Show my work</button><button id="stop">Stop</button></div><form id="park"><input id="pk" maxlength="300" autocomplete="off" aria-label="Park a thought" placeholder="Something on your mind? Park it here"></form></div></div>
+<canvas id="snow" aria-hidden="true" hidden></canvas><div id="tip" hidden></div><div id="msg" role="status"></div>
+<div id="login" hidden><div id="fl2" aria-hidden="true"></div><form id="lg" class="c col"><h1>Four Things</h1><p class="mid" id="lgT">Sign in to pick up where you left off.</p><label>Email<input id="em" type="email" name="email" autocomplete="username" required></label><label>Password<input id="pw" type="password" name="password" autocomplete="current-password" required></label><button class="main" id="lgB">Sign in</button><p class="mid sm" id="lgM" role="alert"></p></form></div>
+</body></html>
